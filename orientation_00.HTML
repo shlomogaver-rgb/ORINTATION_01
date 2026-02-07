@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בוט התמצאות – יום חשיפה</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+.app {
+  max-width: 420px;
+  margin: auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #004aad;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.bot {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  white-space: pre-line;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+button {
+  font-size: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #0066ff;
+  color: white;
+}
+
+button.secondary {
+  background: #cccccc;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="header">🎓 יום חשיפה – בוט התמצאות</div>
+
+  <div class="chat" id="chat">
+    <div class="bot">
+👋 היי!
+ברוכים הבאים ליום החשיפה של התיכון 😄  
+אני כאן כדי לעזור לכם למצוא כל מקום בקלות.
+
+לאן הולכים?
+    </div>
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button onclick="show('auditorium')">🎤 אודיטוריום</button>
+    <button onclick="labsMenu()">🧪 מעבדות</button>
+    <button onclick="majorsMenu()">💻 מגמות</button>
+    <button onclick="show('toilets')">🚻 שירותים</button>
+    <button onclick="show('library')">📚 ספרייה</button>
+    <button onclick="lost()">❓ הלכתי לאיבוד</button>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const buttons = document.getElementById("buttons");
+
+function addBot(text) {
+  chat.innerHTML += `<div class="bot">${text}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function mainMenu() {
+  buttons.innerHTML = `
+    <button onclick="show('auditorium')">🎤 אודיטוריום</button>
+    <button onclick="labsMenu()">🧪 מעבדות</button>
+    <button onclick="majorsMenu()">💻 מגמות</button>
+    <button onclick="show('toilets')">🚻 שירותים</button>
+    <button onclick="show('library')">📚 ספרייה</button>
+    <button onclick="lost()">❓ הלכתי לאיבוד</button>
+  `;
+}
+
+function show(place) {
+  const texts = {
+    auditorium:
+`🎤 אודיטוריום | קומה קרקע
+➡️ מהכניסה הראשית פנו ימינה כ־2 מטר
+🔵 האודיטוריום מימינכם – דלת כחולה`,
+
+    toilets:
+`🚻 שירותים | קומה ראשונה
+⬅️ שמאלה מהכניסה
+⬆️ עלו בגרם המדרגות הקרוב
+⬅️ שמאלה עד סוף המסדרון
+👍 השירותים מולכם`,
+
+    library:
+`📚 ספרייה | קומה ראשונה
+⬅️ שמאלה מהכניסה
+⬆️ עלו בגרם המדרגות הקרוב
+➡️ ימינה כ־10 מטר
+📍 ליד נקודת הפיצול הראשונה
+חדר 30`
+  };
+
+  addBot(texts[place]);
+  buttons.innerHTML = `
+    <button onclick="mainMenu()">🔙 תפריט ראשי</button>
+    <button onclick="lost()">❓ הלכתי לאיבוד</button>
+  `;
+}
+
+function labsMenu() {
+  addBot("איזו מעבדה מחפשים? 🧪");
+  buttons.innerHTML = `
+    <button onclick="showLab('chem')">🧪 כימיה</button>
+    <button onclick="showLab('physics')">⚛️ פיזיקה</button>
+    <button onclick="showLab('bio')">🧬 ביולוגיה</button>
+    <button class="secondary" onclick="mainMenu()">🔙 חזרה</button>
+  `;
+}
+
+function showLab(type) {
+  const labs = {
+    chem:
+`🧪 מעבדת כימיה | קומה קרקע
+➡️ מהכניסה פנו ימינה כ־2 מטר
+➡️ ליד האודיטוריום פנו ימינה למסדרון
+📍 החדר הראשון מימין
+חדר 20`,
+
+    physics:
+`⚛️ מעבדת פיזיקה | קומה ראשונה
+⬅️ שמאלה מהכניסה
+⬆️ עלו בגרם המדרגות הקרוב
+⬅️ שמאלה עד סוף המסדרון
+📍 מולכם – חדר 66`,
+
+    bio:
+`🧬 מעבדת ביולוגיה | קומה קרקע
+➡️ מהכניסה פנו ימינה
+➡️ ליד האודיטוריום פנו ימינה למסדרון
+📍 החדר השלישי מימין`
+  };
+
+  addBot(labs[type]);
+  buttons.innerHTML = `
+    <button onclick="labsMenu()">🔙 למעבדות</button>
+    <button onclick="mainMenu()">🏠 תפריט ראשי</button>
+  `;
+}
+
+function majorsMenu() {
+  addBot("איזו מגמה מחפשים? 💡");
+  buttons.innerHTML = `
+    <button onclick="showMajor('cs')">💻 מדעי המחשב</button>
+    <button onclick="showMajor('art')">🎨 אומנות</button>
+    <button onclick="showMajor('social')">🧠 מדעי החברה</button>
+    <button class="secondary" onclick="mainMenu()">🔙 חזרה</button>
+  `;
+}
+
+function showMajor(type) {
+  const majors = {
+    cs:
+`💻 מדעי המחשב | קומה ראשונה
+⬅️ שמאלה מהכניסה
+⬆️ עלו בגרם המדרגות הקרוב
+⬅️ שמאלה כ־5 מטר
+📍 משמאל – חדר 65`,
+
+    art:
+`🎨 חדר אומנות | קומה קרקע
+➡️ מהכניסה פנו ימינה
+➡️ ליד האודיטוריום פנו ימינה למסדרון
+📍 בסוף המסדרון – חדר 5`,
+
+    social:
+`🧠 מדעי החברה | קומה ראשונה
+⬅️ שמאלה מהכניסה
+⬆️ עלו בגרם המדרגות הקרוב
+⬅️ שמאלה כ־5 מטר
+📍 מימין – חדר 60`
+  };
+
+  addBot(majors[type]);
+  buttons.innerHTML = `
+    <button onclick="majorsMenu()">🔙 למגמות</button>
+    <button onclick="mainMenu()">🏠 תפריט ראשי</button>
+  `;
+}
+
+function lost() {
+  addBot("😅 הכול טוב! מה מחפשים עכשיו?");
+  mainMenu();
+}
+</script>
+
+</body>
+</html>
